@@ -92,6 +92,18 @@ class ZrzutyEkranuTest {
 
     @Test fun s5c_5_4_czern() = ekran("s5c_5_4_czern", mgla.copy(bpm = 132, beats = 5, motyw = Motyw.CZERN))
 
+    @Test fun s7_metrum_3_3_mgla() = ekran(
+        "s7_metrum_3_3_mgla",
+        mgla.copy(noteValue = pl.metronom.Metronom.BEZ_AKCENTU),
+        gra = true,
+    ) {
+        angle = -1f
+        flash = 1f
+        flashSide = -1f
+        beatIndex = 0
+        barLength = 3
+    }
+
     @Test fun s6a_o_programie_mgla() = ekran("s6a_o_programie_mgla", mgla, oProgramie = true)
 
     @Test fun s6b_o_programie_czern() = ekran("s6b_o_programie_czern", mgla.copy(motyw = Motyw.CZERN), oProgramie = true)

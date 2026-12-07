@@ -45,22 +45,26 @@ import androidx.compose.ui.unit.em
 import androidx.compose.ui.unit.sp
 import pl.metronom.Metronom
 
-private val SZYBKIE = listOf(2 to 4, 3 to 4, 4 to 4, 6 to 8)
+private val SZYBKIE = listOf(2 to 4, 3 to 4, 3 to Metronom.BEZ_AKCENTU, 4 to 4, 6 to 8)
 
-/** Metrum (pkt 4.5): szybkie wybory i „···” z arkuszem licznik / mianownik. */
+/**
+ * Metrum (pkt 4.5): szybkie wybory i „···” z arkuszem licznik / mianownik.
+ * „3/3” (prośba Pawła) = trzy uderzenia bez wyróżnienia „raz”.
+ */
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 internal fun MetrumRow(beats: Int, noteValue: Int, onMetrum: (Int, Int) -> Unit) {
     var arkusz by remember { mutableStateOf(false) }
     val wSzybkich = (beats to noteValue) in SZYBKIE
-    Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(4.dp, Alignment.CenterHorizontally)) {
+    Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(2.dp, Alignment.CenterHorizontally)) {
         for ((b, v) in SZYBKIE) {
-            Wybor("$b/$v", wybrany = beats == b && noteValue == v) { onMetrum(b, v) }
+            val opis = if (v == Metronom.BEZ_AKCENTU) "Metrum 3/3: trzy uderzenia bez wyróżnienia raz" else null
+            Wybor("$b/$v", wybrany = beats == b && noteValue == v, opis = opis, minSzer = 52.dp) { onMetrum(b, v) }
         }
         if (wSzybkich) {
-            Wybor("···", wybrany = false, opis = "Inne metrum") { arkusz = true }
+            Wybor("···", wybrany = false, opis = "Inne metrum", minSzer = 52.dp) { arkusz = true }
         } else {
-            Wybor("$beats/$noteValue", wybrany = true, opis = "Metrum $beats/$noteValue, zmień") { arkusz = true }
+            Wybor("$beats/$noteValue", wybrany = true, opis = "Metrum $beats/$noteValue, zmień", minSzer = 52.dp) { arkusz = true }
         }
     }
     if (arkusz) {
@@ -92,7 +96,7 @@ internal fun MetrumRow(beats: Int, noteValue: Int, onMetrum: (Int, Int) -> Unit)
                         wartosci = (Metronom.MIN_BEATS..Metronom.MAX_BEATS).toList(),
                         wybrana = beats,
                         opis = "Licznik metrum",
-                    ) { onMetrum(it, noteValue) }
+                    ) { onMetrum(it, if (noteValue == Metronom.BEZ_AKCENTU) 4 else noteValue) }
                     Box(
                         Modifier
                             .padding(horizontal = 18.dp)
@@ -102,7 +106,7 @@ internal fun MetrumRow(beats: Int, noteValue: Int, onMetrum: (Int, Int) -> Unit)
                     )
                     Kolko(
                         wartosci = Metronom.NOTE_VALUES,
-                        wybrana = noteValue,
+                        wybrana = if (noteValue == Metronom.BEZ_AKCENTU) 4 else noteValue,
                         opis = "Mianownik metrum",
                     ) { onMetrum(beats, it) }
                 }
@@ -113,11 +117,17 @@ internal fun MetrumRow(beats: Int, noteValue: Int, onMetrum: (Int, Int) -> Unit)
 
 /** Przycisk wyboru: wybrany Medium `tekst` z kropką `akcent` pod spodem, pozostałe Light `drugi`. */
 @Composable
-internal fun Wybor(tekst: String, wybrany: Boolean, opis: String? = null, onClick: () -> Unit) {
+internal fun Wybor(
+    tekst: String,
+    wybrany: Boolean,
+    opis: String? = null,
+    minSzer: androidx.compose.ui.unit.Dp = 56.dp,
+    onClick: () -> Unit,
+) {
     val k = LocalKolory.current
     Column(
         Modifier
-            .widthIn(min = 56.dp)
+            .widthIn(min = minSzer)
             .heightIn(min = 48.dp)
             .clip(RoundedCornerShape(12.dp))
             .clickable(onClick = onClick)

@@ -16,7 +16,10 @@ data class Settings(
     val bpm: Int = 80,
     /** Licznik metrum: liczba uderzeń w takcie. */
     val beats: Int = 3,
-    /** Mianownik metrum: wartość nuty jednego uderzenia (2, 4, 8, 16) – tylko do zapisu metrum. */
+    /**
+     * Mianownik metrum: wartość nuty jednego uderzenia (2, 4, 8, 16) – tylko do zapisu metrum.
+     * Wyjątek: 3 oznacza metrum „3/3” Pawła – trzy uderzenia bez wyróżnienia „raz”.
+     */
     val noteValue: Int = 4,
     /** Czy „raz” wyróżniać na ekranie (dźwięk jest zawsze taki sam). */
     val showDownbeat: Boolean = true,
@@ -24,13 +27,22 @@ data class Settings(
     val motyw: Motyw = Motyw.MGLA,
     /** Rodzaj tyknięcia (wspólny dla wszystkich uderzeń). */
     val klik: Klik = Klik.METRONOM,
-)
+) {
+    /** Metrum „3/3”: trzy uderzenia, żadne nie jest wyróżnione. */
+    val bezAkcentu: Boolean get() = noteValue == Metronom.BEZ_AKCENTU
+
+    /** Czy „raz” wyróżniać na ekranie: przełącznik „raz” włączony i metrum nie jest „3/3”. */
+    val wyrozniajRaz: Boolean get() = showDownbeat && !bezAkcentu
+}
 
 /** Wspólny stan programu: ekran i usługa pierwszoplanowa korzystają z tego samego silnika. */
 object Metronom {
     const val MIN_BEATS = 1
     const val MAX_BEATS = 12
     val NOTE_VALUES = listOf(2, 4, 8, 16)
+
+    /** Mianownik metrum „3/3” (trzy uderzenia bez wyróżnienia „raz”). */
+    const val BEZ_AKCENTU = 3
 
     val engine = MetronomeEngine()
 
@@ -48,7 +60,7 @@ object Metronom {
         val s = Settings(
             bpm = p.getInt("bpm", 80).coerceIn(TempoNames.MIN_BPM, TempoNames.MAX_BPM),
             beats = p.getInt("beats", 3).coerceIn(MIN_BEATS, MAX_BEATS),
-            noteValue = p.getInt("noteValue", 4).takeIf { it in NOTE_VALUES } ?: 4,
+            noteValue = p.getInt("noteValue", 4).takeIf { it in NOTE_VALUES || it == BEZ_AKCENTU } ?: 4,
             showDownbeat = p.getBoolean("showDownbeat", true),
             motyw = Motyw.entries.firstOrNull { it.name == p.getString("motyw", null) } ?: Motyw.MGLA,
             klik = Klik.entries.firstOrNull { it.name == p.getString("klik", null) } ?: Klik.METRONOM,

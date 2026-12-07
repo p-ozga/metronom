@@ -145,7 +145,8 @@ Własna, adaptacyjna (tło + pierwszy plan 108 dp) oraz wersja jednokolorowa dla
 - Ustawienia (BPM, metrum, wyróżnienie „raz”) są zapamiętywane między uruchomieniami. Domyślnie 80 BPM, 3/4.
 
 ## 8. Otwarte pytania do Pawła (przed projektem)
-1. **Co znaczy „3/3”?** Czy to 3/2 (trzy półnuty), trzy uderzenia bez żadnego wyróżnienia „raz”,
+1. *(Rozstrzygnięte 2026-12-07: „3/3” = trzy uderzenia bez wyróżnienia „raz”, osobny przycisk w szybkich wyborach.)*
+   **Co znaczy „3/3”?** Czy to 3/2 (trzy półnuty), trzy uderzenia bez żadnego wyróżnienia „raz”,
    czy coś innego? Na razie metrum ustawia się dowolnie (1–12 / 2–16), a wyróżnienie „raz” można wyłączyć,
    więc każda z tych możliwości już działa. Pytanie brzmi, czy „3/3” ma mieć osobny przycisk albo nazwę.
 2. Motyw: tylko ciemny (jak w szkicu), tylko jasny czy według ustawień telefonu?

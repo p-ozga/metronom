@@ -115,7 +115,10 @@ Wiersz: [−] pokrętło [+], odstępy 10 dp. Przyciski − i + są wyrównane d
 - **Nazwa tempa** zmienia się w chwili zmiany BPM. Nowy tekst pojawia się od razu w pełnej jasności, a stary znika w 120 ms. Informacja nigdy się nie spóźnia.
 
 ### 4.5 Metrum (48 dp)
-- Szybkie wybory: **2/4 · 3/4 · 4/4 · 6/8 · „···”**, przyciski min. 56 × 48 dp, wyśrodkowane, odstęp 4 dp.
+- Szybkie wybory: **2/4 · 3/4 · 3/3 · 4/4 · 6/8 · „···”**, przyciski min. 52 × 48 dp, wyśrodkowane, odstęp 2 dp
+  (sześć przycisków musi się zmieścić na wąskim ekranie).
+- **„3/3”** (decyzja Pawła, 2026-12-07): trzy uderzenia **bez wyróżnienia „raz”**. Cyfra i kropka 1 wyglądają jak
+  pozostałe, a przełącznik „raz” jest w tym metrum wyłączony i przygaszony (krycie 40%). Dźwięk jak zawsze ten sam.
 - Wybrane metrum: Medium `tekst` i kropka 4 dp `akcent` 4 dp pod spodem. Pozostałe: Light `drugi`.
 - „···” otwiera arkusz od dołu z dwoma kółkami wyboru: **licznik 1–12** i **mianownik 2/4/8/16**.
   Bieżąca pozycja 28 sp `tekst`, sąsiednie 15 sp `drugi`. Wybór działa od razu, bez przycisku „Gotowe”.
@@ -194,7 +197,6 @@ między sekcjami kreska 1 dp `linia`.
 
 ## 9. Otwarte pytania do Pawła (bez zmian, z `WYMAGANIA_UI.md`, pkt 8)
 
-- „3/3”: znaczenie i czy potrzebny osobny przycisk.
 - Tylko pion czy też poziom.
 - Głośność w programie czy systemowa.
 - Znaczenie BPM w metrach ósemkowych.

@@ -52,6 +52,8 @@ import pl.metronom.core.TapTempo
 internal fun DolnyPasek(
     gra: Boolean,
     wyrozniajRaz: Boolean,
+    /** false w metrum „3/3” – tam „raz” nigdy nie jest wyróżniony, przełącznik jest wyłączony i przygaszony. */
+    razDostepny: Boolean,
     onStartStop: () -> Unit,
     onTap: (Int) -> Unit,
     onRaz: (Boolean) -> Unit,
@@ -65,7 +67,7 @@ internal fun DolnyPasek(
     ) {
         Stuknij(onTap)
         StartStop(gra, onStartStop)
-        PrzelacznikRaz(wyrozniajRaz, onRaz)
+        PrzelacznikRaz(wyrozniajRaz && razDostepny, razDostepny, onRaz)
     }
 }
 
@@ -143,7 +145,7 @@ private fun StartStop(gra: Boolean, onClick: () -> Unit) {
 }
 
 @Composable
-private fun PrzelacznikRaz(wl: Boolean, onChange: (Boolean) -> Unit) {
+private fun PrzelacznikRaz(wl: Boolean, dostepny: Boolean, onChange: (Boolean) -> Unit) {
     val k = LocalKolory.current
     val tor by animateColorAsState(if (wl) k.akcent else k.linia, tween(150), label = "tor")
     val x by animateDpAsState(if (wl) 16.dp else 2.dp, tween(150), label = "kciuk")
@@ -151,12 +153,17 @@ private fun PrzelacznikRaz(wl: Boolean, onChange: (Boolean) -> Unit) {
         Modifier
             .size(width = 96.dp, height = 48.dp)
             .clip(RoundedCornerShape(12.dp))
-            .clickable { onChange(!wl) }
+            .graphicsLayer { alpha = if (dostepny) 1f else 0.4f }
+            .clickable(enabled = dostepny) { onChange(!wl) }
             .semantics(mergeDescendants = true) {
                 role = Role.Switch
                 contentDescription = "Wyróżniaj raz"
                 toggleableState = ToggleableState(wl)
-                stateDescription = if (wl) "włączone" else "wyłączone"
+                stateDescription = when {
+                    !dostepny -> "w metrum 3/3 bez wyróżnienia"
+                    wl -> "włączone"
+                    else -> "wyłączone"
+                }
             },
         horizontalArrangement = Arrangement.End,
         verticalAlignment = Alignment.CenterVertically,

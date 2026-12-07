@@ -109,7 +109,7 @@ internal fun EkranMetronomu(
                         .weight(1f)
                         .heightIn(min = 160.dp),
                 )
-                Licznik(visual, settings.beats, settings.showDownbeat, gra)
+                Licznik(visual, settings.beats, settings.wyrozniajRaz, gra)
                 PokretloTempa(settings.bpm) { bpm -> onZmiana { it.copy(bpm = bpm) } }
                 MetrumRow(settings.beats, settings.noteValue) { b, v ->
                     onZmiana { it.copy(beats = b, noteValue = v) }
@@ -117,6 +117,7 @@ internal fun EkranMetronomu(
                 DolnyPasek(
                     gra = gra,
                     wyrozniajRaz = settings.showDownbeat,
+                    razDostepny = !settings.bezAkcentu,
                     onStartStop = onStartStop,
                     onTap = { bpm -> onZmiana { it.copy(bpm = bpm) } },
                     onRaz = { v -> onZmiana { it.copy(showDownbeat = v) } },

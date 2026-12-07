@@ -6,3 +6,4 @@ local.properties
 .kotlin/
 dist/*.apk
 build-log.txt
+build-log2.txt

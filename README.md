@@ -16,7 +16,8 @@ w trójkach), wybrał i dopracował wygląd (projekt „Mgła”) i wskazał, ja
 - **Tempo** 20–300 BPM: pokrętło (przeciąganie po pierścieniu = szybki przeskok), przyciski −/+ (przytrzymanie
   powtarza krok), „STUKNIJ” (tempo ze stuknięć). W pokrętle włoska nazwa tempa (Largo, Adagio, Andante, Moderato,
   Allegro, Presto…), opis i umowny zakres.
-- **Metrum**: szybkie wybory 2/4 · 3/4 · 4/4 · 6/8 i „···” (licznik 1–12, mianownik 2/4/8/16). Duża cyfra i kropki
+- **Metrum**: szybkie wybory 2/4 · 3/4 · 3/3 · 4/4 · 6/8 i „···” (licznik 1–12, mianownik 2/4/8/16).
+  **3/3** to trzy uderzenia bez wyróżnienia „raz” – wszystkie wyglądają (i jak zawsze brzmią) tak samo. Duża cyfra i kropki
   pokazują, które to uderzenie taktu (1–2–3…), żeby łatwiej trzymać liczenie np. w trójkach.
 - **Każde uderzenie brzmi tak samo.** „Raz” jest wyróżniony tylko obrazem (kolor akcentu), da się to wyłączyć
   przełącznikiem „raz”.
