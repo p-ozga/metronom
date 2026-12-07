@@ -2,6 +2,8 @@
 
 Prosty, minimalistyczny metronom na Androida (Sony Xperia 10 VI, arm64).
 
+**Twórca programu: Claude** (model AI firmy Anthropic). Pomysł: Paweł (p-ozga).
+
 ## Autorstwo
 
 **Program napisał Claude** (model AI firmy Anthropic, w Claude Code): kod, silnik rytmu, dźwięki tyknięcia,
