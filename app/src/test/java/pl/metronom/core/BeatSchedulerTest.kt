@@ -182,11 +182,60 @@ class BeatSchedulerTest {
 
     @Test
     fun pendulumIsAtExtremeOnEveryBeat() {
-        assertEquals(1.0, PendulumMath.angle(0.0, 0), 1e-9)
-        assertEquals(-1.0, PendulumMath.angle(1.0, 0), 1e-9)
-        assertEquals(-1.0, PendulumMath.angle(0.0, 1), 1e-9)
+        // pierwsze uderzenie: lewo, potem na przemian
+        assertEquals(-1.0, PendulumMath.angle(0.0, 0), 1e-9)
+        assertEquals(1.0, PendulumMath.angle(1.0, 0), 1e-9)
+        assertEquals(1.0, PendulumMath.angle(0.0, 1), 1e-9)
         assertEquals(0.0, PendulumMath.angle(0.5, 7), 1e-9)
+        assertEquals(-1.0, PendulumMath.side(0), 1e-9)
+        assertEquals(1.0, PendulumMath.side(1), 1e-9)
         assertEquals(0.25, PendulumMath.phase(100, 500, 200.0), 1e-9)
+    }
+
+    @Test
+    fun weightAndFlash() {
+        assertEquals(0.86, PendulumMath.weightPosition(20.0), 1e-9)
+        assertEquals(0.30, PendulumMath.weightPosition(300.0), 1e-9)
+        assertEquals(0.708, PendulumMath.weightPosition(96.0), 1e-9)
+        assertEquals(1.0, PendulumMath.flashAlpha(0.0, 1.0), 1e-9)
+        assertEquals(0.0, PendulumMath.flashAlpha(0.14, 1.0), 1e-9)
+        // 300 BPM: odstęp 200 ms → błysk skrócony do 100 ms
+        assertEquals(0.0, PendulumMath.flashAlpha(0.10, 0.2), 1e-9)
+        assertTrue(PendulumMath.flashAlpha(0.05, 0.2) > 0.0)
+    }
+
+    @Test
+    fun soundChangeStartsOnNextBeatAndNeverCutsAClick() {
+        val zegar = ClickSound.generate(sr, Klik.ZEGAR)
+        val metronom = ClickSound.generate(sr, Klik.METRONOM)
+        val s = BeatScheduler(sr, metronom, 120.0, 3, firstBeatFrame = 0)
+        var changed = false
+        // zmiana 10 ms po drugim uderzeniu – w trakcie trwającego tyknięcia
+        val (out, beats) = playCollect(s, 4.0) { sch ->
+            if (!changed && sch.writePosition >= 24000L + 480) {
+                sch.setClick(zegar)
+                changed = true
+            }
+        }
+        for (b in beats) {
+            val expected = if (b.number <= 1) metronom else zegar
+            if (b.frame + expected.size > out.size) continue
+            val seg = out.copyOfRange(b.frame.toInt(), b.frame.toInt() + expected.size)
+            assertArrayEquals("uderzenie ${b.number}", expected, seg, 0f)
+        }
+    }
+
+    @Test
+    fun clickSoundsAreDeterministicAndShortEnough() {
+        for (k in Klik.entries) {
+            val a = ClickSound.generate(sr, k)
+            val b = ClickSound.generate(sr, k)
+            assertArrayEquals(a, b, 0f)
+            // krótsze niż odstęp przy 300 BPM (200 ms), więc tyknięcia nigdy się nie nakładają
+            assertTrue(a.size < sr / 5)
+            assertTrue(a.maxOf { kotlin.math.abs(it) } <= 0.9f)
+            assertEquals(0f, a.last(), 1e-3f)
+        }
     }
 
     @Test

@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<title>Metronom · Mgła (czerń)</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Roboto:wght@100;300;400;500&display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#000000}
+a{color:#7FA3C2}a:hover{color:#A9C3D9}
+@keyframes sw{from{transform:rotate(-28deg)}to{transform:rotate(28deg)}}
+@keyframes s3{0%,33.3%{opacity:1}33.4%,100%{opacity:0}}
+@keyframes fl{0%{opacity:1}11.2%,100%{opacity:0}}
+.rod{animation:sw .625s cubic-bezier(.37,0,.63,1) infinite alternate}
+.s{opacity:0;animation:s3 1.875s linear infinite}
+.d1{animation-delay:.625s}.d2{animation-delay:1.25s}
+.fl{opacity:0;animation:fl 1.25s ease-out infinite}
+.fd{animation-delay:.625s}
+@media (prefers-reduced-motion:reduce){.rod,.s,.fl{animation:none}.s.d0{opacity:1}}
+</style>
+</helmet>
+<div style="width:411px;height:960px;box-sizing:border-box;padding:44px 28px 28px;display:flex;flex-direction:column;gap:14px;background:#000000;color:#E4E9ED;font-family:Roboto,system-ui,sans-serif;overflow:hidden">
+<header style="display:flex;justify-content:space-between;align-items:center;height:48px">
+<span style="font-size:12px;letter-spacing:.32em;color:#8D9BA8">metronom</span>
+<button aria-label="O programie" style="width:48px;height:48px;border-radius:50%;border:1px solid #26303A;background:transparent;color:#8D9BA8;font:300 18px Roboto,sans-serif;cursor:pointer">i</button>
+</header>
+<div aria-hidden="true" style="flex:1 1 275px;min-height:0;position:relative">
+<svg viewBox="0 0 355 275" width="355" height="275" style="position:absolute;left:0;top:0">
+<path d="M59.2 42.5 A252 252 0 0 1 295.8 42.5" fill="none" stroke="#26303A" stroke-width="1"></path>
+<g stroke="#4A5866" stroke-width="1">
+<line x1="177.5" y1="19" x2="177.5" y2="7"></line>
+<line x1="207.5" y1="20.8" x2="209" y2="8.9"></line><line x1="147.5" y1="20.8" x2="146" y2="8.9"></line>
+<line x1="237" y1="26.3" x2="239.9" y2="14.7"></line><line x1="118" y1="26.3" x2="115.1" y2="14.7"></line>
+<line x1="265.7" y1="35.3" x2="270" y2="24.1"></line><line x1="89.3" y1="35.3" x2="85" y2="24.1"></line>
+</g>
+<g stroke="#7FA3C2" stroke-width="1.5">
+<line x1="290.2" y1="53.1" x2="301.4" y2="31.9"></line><line x1="64.8" y1="53.1" x2="53.6" y2="31.9"></line>
+</g>
+</svg>
+<span class="fl" style="position:absolute;left:54.5px;top:46.9px;width:30px;height:30px;border-radius:50%;box-shadow:0 0 0 1px #7FA3C2"></span>
+<span class="fl fd" style="position:absolute;left:270.5px;top:46.9px;width:30px;height:30px;border-radius:50%;box-shadow:0 0 0 1px #7FA3C2"></span>
+<div class="rod" style="position:absolute;left:176.9px;bottom:10px;width:1.2px;height:230px;background:#E4E9ED;transform-origin:50% 100%">
+<span style="position:absolute;left:-8.4px;top:58.2px;width:18px;height:18px;border-radius:50%;background:#7FA3C2"></span>
+</div>
+<span style="position:absolute;left:173.5px;bottom:6px;width:8px;height:8px;border-radius:50%;border:1px solid #E4E9ED;background:#000000;box-sizing:border-box"></span>
+<span style="position:absolute;left:161.5px;bottom:2px;width:40px;height:1px;background:#4A5866"></span>
+</div>
+<div role="group" aria-label="Licznik miary: uderzenie 1 z 3" style="display:flex;align-items:center;justify-content:center;gap:22px;height:120px">
+<div style="position:relative;width:84px;height:120px;font-size:124px;font-weight:100;line-height:1">
+<span class="s d0" style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center;color:#7FA3C2;font-weight:300">1</span>
+<span class="s d1" style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center">2</span>
+<span class="s d2" style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center">3</span>
+</div>
+<span style="width:1px;height:64px;background:#26303A"></span>
+<div style="display:flex;flex-direction:column;gap:10px">
+<div style="display:flex;gap:12px">
+<span style="position:relative;width:14px;height:14px;border-radius:50%;background:#26303A"><span class="s d0" style="position:absolute;inset:0;border-radius:50%;background:#7FA3C2"></span></span>
+<span style="position:relative;width:14px;height:14px;border-radius:50%;background:#26303A"><span class="s d1" style="position:absolute;inset:0;border-radius:50%;background:#E4E9ED"></span></span>
+<span style="position:relative;width:14px;height:14px;border-radius:50%;background:#26303A"><span class="s d2" style="position:absolute;inset:0;border-radius:50%;background:#E4E9ED"></span></span>
+</div>
+<span style="font-size:12px;letter-spacing:.14em;color:#8D9BA8">Z 3</span>
+</div>
+</div>
+<div style="display:flex;align-items:center;justify-content:center;gap:10px">
+<button aria-label="Wolniej o 1 BPM" style="align-self:flex-end;width:48px;height:48px;border-radius:50%;border:1px solid #26303A;background:transparent;color:#E4E9ED;font:300 24px Roboto,sans-serif;cursor:pointer">−</button>
+<div style="position:relative;width:230px;height:230px">
+<svg viewBox="0 0 230 230" width="230" height="230" aria-hidden="true" style="position:absolute;inset:0">
+<path d="M61 208.5 A108 108 0 1 1 169 208.5" fill="none" stroke="#26303A" stroke-width="1.5" stroke-linecap="round"></path>
+<path d="M61 208.5 A108 108 0 0 1 14.4 75.6" fill="none" stroke="#7FA3C2" stroke-width="2.5" stroke-linecap="round"></path>
+<circle cx="14.4" cy="75.6" r="8" fill="#7FA3C2"></circle>
+<circle cx="14.4" cy="75.6" r="3" fill="#000000"></circle>
+</svg>
+<input type="range" min="20" max="300" value="96" aria-label="Pokrętło tempa 20–300 BPM" style="position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:grab">
+<div style="position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;pointer-events:none">
+<div style="display:flex;align-items:baseline;gap:4px"><span style="font-size:76px;font-weight:100;line-height:1">96</span><span style="font-size:11px;letter-spacing:.12em;color:#8D9BA8">BPM</span></div>
+<h1 style="margin:6px 0 0;font-size:18px;font-weight:500;color:#7FA3C2">Andante</h1>
+<span style="font-size:11px;color:#8D9BA8;text-align:center;max-width:150px">w tempie spokojnego kroku<br>76–107</span>
+</div>
+</div>
+<button aria-label="Szybciej o 1 BPM" style="align-self:flex-end;width:48px;height:48px;border-radius:50%;border:1px solid #26303A;background:transparent;color:#E4E9ED;font:300 24px Roboto,sans-serif;cursor:pointer">+</button>
+</div>
+<div role="group" aria-label="Metrum" style="display:flex;justify-content:center;gap:4px">
+<button aria-pressed="false" style="min-width:56px;height:48px;border:0;background:transparent;color:#8D9BA8;font:300 17px Roboto,sans-serif">2/4</button>
+<button aria-pressed="true" style="min-width:56px;height:48px;border:0;background:transparent;color:#E4E9ED;font:500 17px Roboto,sans-serif;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px">3/4<span style="width:4px;height:4px;border-radius:50%;background:#7FA3C2"></span></button>
+<button aria-pressed="false" style="min-width:56px;height:48px;border:0;background:transparent;color:#8D9BA8;font:300 17px Roboto,sans-serif">4/4</button>
+<button aria-pressed="false" style="min-width:56px;height:48px;border:0;background:transparent;color:#8D9BA8;font:300 17px Roboto,sans-serif">6/8</button>
+<button aria-label="Inne metrum" style="min-width:56px;height:48px;border:0;background:transparent;color:#8D9BA8;font:300 17px Roboto,sans-serif">···</button>
+</div>
+<div style="display:flex;justify-content:space-between;align-items:center;height:72px">
+<button style="width:96px;height:48px;border:0;background:transparent;color:#7FA3C2;font:500 12px Roboto,sans-serif;letter-spacing:.18em;text-align:left;cursor:pointer">STUKNIJ</button>
+<button aria-label="Stop" style="width:72px;height:72px;border-radius:50%;border:1.5px solid #7FA3C2;background:transparent;display:flex;align-items:center;justify-content:center;cursor:pointer"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 16 16"><rect width="16" height="16" rx="2" fill="#7FA3C2"></rect></svg></button>
+<button role="switch" aria-checked="true" aria-label="Wyróżniaj raz" style="width:96px;height:48px;border:0;background:transparent;display:flex;align-items:center;justify-content:flex-end;gap:8px;color:#8D9BA8;font:400 13px Roboto,sans-serif;cursor:pointer">raz<span style="position:relative;width:32px;height:18px;border-radius:9px;background:#7FA3C2"><span style="position:absolute;right:2px;top:2px;width:14px;height:14px;border-radius:50%;background:#000000"></span></span></button>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":411,"height":960}}'>
+class Component extends DCLogic {
+renderVals() { return {}; }
+}
+</script>
+</body>
+</html>

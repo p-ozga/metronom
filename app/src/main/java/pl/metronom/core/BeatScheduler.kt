@@ -19,7 +19,7 @@ import kotlin.math.roundToLong
  */
 class BeatScheduler(
     val sampleRate: Int,
-    private val click: FloatArray,
+    click: FloatArray,
     bpm: Double,
     beatsPerBar: Int,
     /** Klatka pierwszego uderzenia (krótka cisza na start, żeby nie uciąć pierwszego tyknięcia). */
@@ -52,6 +52,15 @@ class BeatScheduler(
     private var clickPos = -1
 
     val log = BeatLog()
+
+    private var click: FloatArray = click
+
+    /** Nowy dźwięk – wchodzi od następnego uderzenia, żeby żadne tyknięcie nie zostało ucięte ani zmieszane. */
+    private var pendingClick: FloatArray? = null
+
+    fun setClick(newClick: FloatArray) {
+        pendingClick = newClick
+    }
 
     init {
         require(sampleRate > 0)
@@ -114,6 +123,10 @@ class BeatScheduler(
             if (beatAt >= frames) break
             // uderzenie: zawsze ten sam dźwięk, od jego pierwszej próbki
             log.add(nextBeatFrame, nextIndexInBar, beatsPerBar, nextNumber)
+            pendingClick?.let {
+                click = it
+                pendingClick = null
+            }
             clickPos = 0
             pos = beatAt
             advance()

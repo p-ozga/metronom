@@ -4,6 +4,8 @@ plugins {
     alias(libs.plugins.android.application)
     alias(libs.plugins.kotlin.android)
     alias(libs.plugins.kotlin.compose)
+    // zrzuty ekranu z prawdziwego Compose na JVM (bez telefonu): gradle :app:recordPaparazziDebug
+    alias(libs.plugins.paparazzi)
 }
 
 android {
@@ -14,8 +16,10 @@ android {
         applicationId = "pl.metronom"
         minSdk = 26
         targetSdk = 35
-        versionCode = 1
-        versionName = "0.1.0"
+        versionCode = 2
+        versionName = "0.2.0"
+        // telefon: Sony Xperia 10 VI (arm64); biblioteki natywne z zależności tylko dla tej architektury
+        ndk { abiFilters += "arm64-v8a" }
     }
 
     buildTypes {

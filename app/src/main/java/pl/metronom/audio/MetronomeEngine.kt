@@ -11,6 +11,7 @@ import android.util.Log
 import pl.metronom.core.BeatLog
 import pl.metronom.core.BeatScheduler
 import pl.metronom.core.ClickSound
+import pl.metronom.core.Klik
 
 /**
  * Strumień dźwięku metronomu: własny wątek wypełnia `AudioTrack` (tryb strumieniowy, float, mono)
@@ -23,6 +24,7 @@ import pl.metronom.core.ClickSound
 class MetronomeEngine {
     @Volatile private var wantedBpm = 80.0
     @Volatile private var wantedBeats = 3
+    @Volatile private var wantedKlik = Klik.METRONOM
 
     @Volatile private var running = false
     private var thread: Thread? = null
@@ -47,6 +49,10 @@ class MetronomeEngine {
         wantedBeats = n
     }
 
+    fun setKlik(k: Klik) {
+        wantedKlik = k
+    }
+
     val isRunning: Boolean get() = running
 
     @Synchronized
@@ -66,6 +72,44 @@ class MetronomeEngine {
         thread?.join(500)
         thread = null
         log = null
+    }
+
+    /** Jedno tyknięcie na próbę (przy wyborze dźwięku, gdy metronom stoi). */
+    fun preview(k: Klik) {
+        if (running) return // gra: nowy dźwięk i tak wejdzie od następnego uderzenia
+        Thread({
+            try {
+                val sr = AudioTrack.getNativeOutputSampleRate(AudioManager.STREAM_MUSIC).takeIf { it > 0 } ?: 48000
+                // krótka cisza z przodu, żeby wejście ścieżki nie ucięło początku tyknięcia
+                val lead = sr / 50
+                val click = ClickSound.generate(sr, k)
+                val data = FloatArray(lead + click.size)
+                System.arraycopy(click, 0, data, lead, click.size)
+                val t = AudioTrack.Builder()
+                    .setAudioAttributes(
+                        AudioAttributes.Builder()
+                            .setUsage(AudioAttributes.USAGE_MEDIA)
+                            .setContentType(AudioAttributes.CONTENT_TYPE_SONIFICATION)
+                            .build(),
+                    )
+                    .setAudioFormat(
+                        AudioFormat.Builder()
+                            .setSampleRate(sr)
+                            .setEncoding(AudioFormat.ENCODING_PCM_FLOAT)
+                            .setChannelMask(AudioFormat.CHANNEL_OUT_MONO)
+                            .build(),
+                    )
+                    .setTransferMode(AudioTrack.MODE_STATIC)
+                    .setBufferSizeInBytes(data.size * 4)
+                    .build()
+                t.write(data, 0, data.size, AudioTrack.WRITE_BLOCKING)
+                t.play()
+                Thread.sleep(300)
+                t.release()
+            } catch (e: Exception) {
+                Log.w(TAG, "Próbka dźwięku", e)
+            }
+        }, "metronom-proba").start()
     }
 
     /** Klatka strumienia słyszana w chwili [nowNanos] (System.nanoTime) albo null przed startem dźwięku. */
@@ -106,9 +150,10 @@ class MetronomeEngine {
             return
         }
 
+        var klik = wantedKlik
         val scheduler = BeatScheduler(
             sampleRate = sr,
-            click = ClickSound.generate(sr),
+            click = ClickSound.generate(sr, klik),
             bpm = wantedBpm,
             beatsPerBar = wantedBeats,
             firstBeatFrame = (sr * 0.06).toLong(),
@@ -122,6 +167,10 @@ class MetronomeEngine {
             while (running) {
                 scheduler.setTempo(wantedBpm)
                 scheduler.setBeatsPerBar(wantedBeats)
+                if (wantedKlik != klik) {
+                    klik = wantedKlik
+                    scheduler.setClick(ClickSound.generate(sr, klik))
+                }
                 scheduler.render(buf, 0, chunk)
                 var done = 0
                 while (done < chunk && running) {

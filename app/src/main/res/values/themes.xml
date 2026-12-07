@@ -1,12 +1,12 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <!-- Zawsze ciemny motyw, tło takie jak w programie – bez białego błysku przy starcie. -->
+    <!-- Tło okna jak w motywie Mgła (domyślnym); program po starcie ustawia kolor wybranego motywu. -->
     <style name="Theme.Metronom" parent="android:Theme.Material.NoActionBar">
         <item name="android:windowBackground">@color/metronom_tlo</item>
         <item name="android:statusBarColor">@android:color/transparent</item>
         <item name="android:navigationBarColor">@android:color/transparent</item>
-        <item name="android:windowLightStatusBar">false</item>
+        <item name="android:windowLightStatusBar">true</item>
     </style>
 
-    <color name="metronom_tlo">#FF121212</color>
+    <color name="metronom_tlo">#FFE9EDF0</color>
 </resources>

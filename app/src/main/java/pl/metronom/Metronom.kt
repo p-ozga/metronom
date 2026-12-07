@@ -7,7 +7,9 @@ import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import pl.metronom.audio.MetronomeEngine
+import pl.metronom.core.Klik
 import pl.metronom.core.TempoNames
+import pl.metronom.ui.Motyw
 
 /** Ustawienia metronomu. BPM = uderzenia (tyknięcia) na minutę – jedno na każdą jednostkę metrum. */
 data class Settings(
@@ -18,6 +20,10 @@ data class Settings(
     val noteValue: Int = 4,
     /** Czy „raz” wyróżniać na ekranie (dźwięk jest zawsze taki sam). */
     val showDownbeat: Boolean = true,
+    /** Motyw kolorystyczny ekranu. */
+    val motyw: Motyw = Motyw.MGLA,
+    /** Rodzaj tyknięcia (wspólny dla wszystkich uderzeń). */
+    val klik: Klik = Klik.METRONOM,
 )
 
 /** Wspólny stan programu: ekran i usługa pierwszoplanowa korzystają z tego samego silnika. */
@@ -44,10 +50,13 @@ object Metronom {
             beats = p.getInt("beats", 3).coerceIn(MIN_BEATS, MAX_BEATS),
             noteValue = p.getInt("noteValue", 4).takeIf { it in NOTE_VALUES } ?: 4,
             showDownbeat = p.getBoolean("showDownbeat", true),
+            motyw = Motyw.entries.firstOrNull { it.name == p.getString("motyw", null) } ?: Motyw.MGLA,
+            klik = Klik.entries.firstOrNull { it.name == p.getString("klik", null) } ?: Klik.METRONOM,
         )
         _settings.value = s
         engine.setBpm(s.bpm)
         engine.setBeatsPerBar(s.beats)
+        engine.setKlik(s.klik)
     }
 
     fun update(change: (Settings) -> Settings) {
@@ -62,12 +71,15 @@ object Metronom {
         _settings.value = s
         engine.setBpm(s.bpm)
         engine.setBeatsPerBar(s.beats)
+        engine.setKlik(s.klik)
         appContext?.let { ctx ->
             prefs(ctx).edit()
                 .putInt("bpm", s.bpm)
                 .putInt("beats", s.beats)
                 .putInt("noteValue", s.noteValue)
                 .putBoolean("showDownbeat", s.showDownbeat)
+                .putString("motyw", s.motyw.name)
+                .putString("klik", s.klik.name)
                 .apply()
         }
     }
