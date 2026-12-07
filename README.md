@@ -1,0 +1,36 @@
+# Metronom
+
+Prosty, minimalistyczny metronom na Androida (Sony Xperia 10 VI, arm64) dla Pawła.
+
+- **Wahadło** wychyla się w rytm – w chwili każdego uderzenia jest w skrajnym położeniu, ciężarek na pręcie
+  przesuwa się z tempem (wolno = wysoko) jak w prawdziwym metronomie.
+- **Tempo** 20–300 BPM: suwak, przyciski −/+ (przytrzymanie przyspiesza), „stuknij tempo”.
+  Nad wahadłem włoska nazwa tempa (Largo, Adagio, Andante, Moderato, Allegro, Presto…) i jej umowny zakres.
+- **Metrum** jako ułamek: licznik 1–12 uderzeń w takcie, mianownik 2/4/8/16. Duża cyfra i kropki pokazują,
+  które to uderzenie taktu (1–2–3…), żeby łatwiej trzymać liczenie np. w trójkach.
+- **Każde uderzenie brzmi tak samo.** „Raz” jest wyróżniony tylko obrazem (mosiężny kolor), da się to wyłączyć.
+- BPM = liczba uderzeń (tyknięć) na minutę – jedno na każdą jednostkę metrum (w 6/8 tyka każda ósemka).
+- Gra przy wygaszonym ekranie i w tle (usługa pierwszoplanowa z powiadomieniem „Zatrzymaj”). Gdy program jest
+  na ekranie i metronom gra, ekran sam nie gaśnie.
+
+## Jak to działa (dokładność rytmu)
+
+`AudioTrack` w trybie strumieniowym (float, mono, natywna częstotliwość telefonu) wypełniany jest blokami po 10 ms
+przez `BeatScheduler`. Uderzenia liczone są od kotwicy (`kotwica + n · odstęp` w liczbach zmiennoprzecinkowych)
+i zaokrąglane do konkretnej próbki – rytm nie zależy od wątków, `Handler`/`delay` ani od wygaszenia ekranu,
+a błąd nie narasta (test: pół godziny przy 97 BPM / 44,1 kHz, każde uderzenie w wyliczonej próbce).
+Wahadło pyta `AudioTrack.getTimestamp` (którą próbkę słychać teraz w głośniku), więc jest zsynchronizowane z dźwiękiem.
+
+Zmiana tempa liczy się od ostatniego uderzenia; zmiana metrum zaczyna nowy takt od następnego uderzenia.
+
+## Budowa
+
+Narzędzia w `D:\Soft\Android` (JDK 17, SDK 35, Gradle 8.11.1) – te same co dla Szkła.
+
+```powershell
+D:\Soft\Metronom\scripts\buduj.ps1
+```
+
+Skrypt buduje APK debug, uruchamia testy jednostkowe i lint, a APK kopiuje do `dist\Metronom-<wersja>-arm64.apk`.
+
+Elementy, które nie są nasze: [THIRD_PARTY.md](THIRD_PARTY.md).
