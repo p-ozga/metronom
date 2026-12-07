@@ -56,3 +56,8 @@ Projekt ekranu: [docs/PROJEKT_UI_MGLA.md](docs/PROJEKT_UI_MGLA.md) (makiety w `d
 wymagania: [docs/WYMAGANIA_UI.md](docs/WYMAGANIA_UI.md).
 
 Elementy, które nie są nasze: [THIRD_PARTY.md](THIRD_PARTY.md).
+
+## Licencja
+
+[MIT](LICENSE). Program napisał Claude (Anthropic). Licencji udziela właściciel repozytorium, Paweł (p-ozga),
+bo model AI nie może być właścicielem praw autorskich. Nie zmienia to tego, kto jest twórcą kodu.
